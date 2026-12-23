@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="A word game where you connect two ideas using semantic similarity.">
+<title>BridgeWords — Find the word between worlds</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="./" aria-label="BridgeWords home">
+  <span class="mark" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 36 36" fill="none"><path d="M5 25V13M31 25V13M5 21C9 21 10 9 18 9S27 21 31 21M5 25H31M11 25V18M18 25V9M25 25V18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <div>BridgeWords<span>THE THOUGHT BETWEEN TWO WORDS</span></div>
+ </a>
+ <div class="account"><span id="conn" class="connection">Not connected</span><div class="account-action"><button id="connect" class="outline" type="button">Connect Pollinations</button><span id="quest-guide">Choose Quest balance only</span></div></div>
+</header>
+<main>
+ <section class="intro"><div><p class="overline"><span class="mini-dot"></span> A SEMANTIC WORD GAME</p><h1>Build a bridge<br>between <i>worlds.</i></h1><p>Two distant ideas. One clever connecting word. The closer your word is to both ideas, the stronger your bridge.</p></div><aside class="how"><span class="number">01</span><p><b>Read the anchors</b>Two words at opposite shores.</p><span class="number">02</span><p><b>Choose your bridge</b>Find a word that relates to both.</p><span class="number">03</span><p><b>Balance the meaning</b>Score from both connections.</p></aside></section>
+ <section class="game" aria-labelledby="game-title">
+ <div class="game-head"><div><p class="overline">THE CROSSING</p><h2 id="game-title">Round <span id="round-num">1</span> of 5</h2></div>
+ <div class="modes" role="group" aria-label="Game mode"><button type="button" id="practice" aria-pressed="true">Practice</button><button type="button" id="live" aria-pressed="false">Live game</button></div></div>
+ <div class="progress" id="progress" aria-label="Round progress"></div>
+ <div class="game-info"><span class="badge" id="mode-label">Practice · authored scores</span><span id="attempt-label">Two attempts left</span></div>
+ <div class="map" aria-label="The two anchor words and your bridge word">
+  <div class="island left"><div class="island-shape"><svg width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"><path d="M2 12c3.2 0 3.6-4 6.8-4s3.6 4 6.8 4 3.6-4 6.4-4M2 17c3.2 0 3.6-4 6.8-4s3.6 4 6.8 4 3.6-4 6.4-4"/></svg></div><span>ANCHOR A</span><b id="anchor-a">Ocean</b></div>
+  <div class="bridge"><svg aria-hidden="true" viewBox="0 0 180 52" fill="none"><path d="M2 42H178M2 42C25 42 35 7 90 7S155 42 178 42M30 42V23M60 42V12M90 42V7M120 42V12M150 42V23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="90" cy="7" r="4" fill="currentColor"/></svg><span id="bridge-display">?</span><small>YOUR BRIDGE</small></div>
+  <div class="island right"><div class="island-shape"><svg width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"><path d="M9 18V5l11-2v12M9 8l11-2"/><ellipse cx="5.5" cy="18" rx="3.5" ry="2.8"/><ellipse cx="16.5" cy="15" rx="3.5" ry="2.8"/></svg></div><span>ANCHOR B</span><b id="anchor-b">Music</b></div>
+ </div>
+ <form id="guess-form">
+  <p id="input-label" class="field-label">Choose a bridge word</p>
+  <p class="help" id="game-help">Pick from the practice words below. These sample scores were written by us; no API is called.</p>
+  <div id="choices" class="choices" role="group" aria-labelledby="input-label"></div>
+  <div id="live-input" hidden><input id="guess" type="text" minlength="1" maxlength="40" autocomplete="off" placeholder="A word or short phrase" aria-labelledby="input-label" aria-describedby="game-help" disabled></div>
+  <div class="actions"><button id="submit" type="submit" class="primary">Test my bridge <span aria-hidden="true">→</span></button><button id="stop" type="button" class="outline" hidden>Stop</button><button id="next" type="button" class="outline" disabled>Next round <span aria-hidden="true">→</span></button></div>
+ </form>
+ <p id="notice" role="status" aria-live="polite"></p>
+ <div class="result" id="result" hidden aria-live="polite">
+  <div class="score-main"><span>BRIDGE STRENGTH</span><div><b id="score">0</b><small>/100</small></div><p id="score-label"></p></div>
+  <div class="meters"><div class="meter-label"><span>Affinity to <b id="meter-a-label"></b></span><output id="meter-a"></output></div><div class="meter-track"><span id="bar-a"></span></div>
+  <div class="meter-label"><span>Affinity to <b id="meter-b-label"></b></span><output id="meter-b"></output></div><div class="meter-track"><span id="bar-b"></span></div>
+  <p id="score-explain"></p></div>
+ </div>
+ <div class="game-total"><span>Best round scores</span><span><b id="total">0</b> / 500</span></div>
+ </section>
+ <section class="note"><div><span class="note-icon" aria-hidden="true">∿</span><div><h3>Meaning, not matching letters.</h3><p>Live rounds compare the three words with Pollinations embeddings. We use the harmonic mean of the two nonnegative cosine similarities, so a strong match to only one anchor cannot win by itself.</p></div></div><details><summary>How Live game uses your credits</summary><p>Connect with Pollinations Pay. On its consent page select Quest balance only and review the proposed model, $1 budget, and seven-day expiry. Live game uses one bounded batched embedding request per submitted word, plus a read-only catalog check. The only model is OpenAI Text Embedding 3 Small, and we require its current catalog entry to confirm Quest eligibility before each request. No paid-only fallback. Quest-eligible does not mean unlimited free. <a href="https://enter.pollinations.ai/keys" target="_blank" rel="noopener noreferrer">Manage or revoke keys</a>.</p></details></section>
+</main>
+<footer><span>BridgeWords · Built for the curious.</span><a href="https://pollinations.ai/?ref=badge" target="_blank" rel="noopener noreferrer">✳ Made with pollinations.ai</a></footer>
+<script src="./app.js" type="module"></script>
+</body>
+</html>

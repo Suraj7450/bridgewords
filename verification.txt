@@ -1,0 +1,32 @@
+PASS practice initial page sends zero API requests
+PASS desktop no horizontal overflow
+PASS practice is explicitly authored; exact harmonic score
+PASS duplicate practice guess disabled
+PASS mobile no horizontal overflow
+PASS compact 320px layout no horizontal overflow
+PASS Quest-only consent guidance visible on compact screens
+PASS two-attempt limit blocks further requests
+PASS round retains its best score
+PASS all five practice rounds and final total work offline
+PASS play again resets score
+PASS signed-out live play blocked with no requests
+PASS OAuth scoped single embedding model, budget, expiry and PKCE
+PASS valid callback cleans URL and switches to live without generation
+PASS OAuth callback never triggers an embedding request
+PASS anchor guess rejected before API
+PASS exact one batched embedding POST per guess
+PASS out-of-order index parsing and real vector cosine math
+PASS live numbers correctly identified
+PASS live duplicate guess blocked case-insensitively
+PASS paid-only flag blocks POST and preserves attempts
+PASS missing endpoint blocks POST
+PASS malformed duplicate index preserves prior score, no retry
+PASS zero vector rejected without hidden retry
+PASS HTTP 429 handled with no hidden retry
+PASS mobile live loading state no horizontal overflow
+PASS cancel does not record a score
+PASS explicit retry succeeds without hidden extra request
+PASS disconnect clears tab token
+PASS wrong state never exchanges OAuth code
+PASS no unexpected requests or uncaught JS errors
+31 browser checks passed
